@@ -40,16 +40,17 @@ body{
 #intro{
   position:fixed;inset:0;display:none;
   align-items:center;justify-content:center;
-  cursor:pointer;background:var(--bg);z-index:50;
+  cursor:pointer;background:var(--bg);z-index:50;padding:0 26px;
 }
 #intro.active{display:flex}
 #introName{
   font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(56px,12vw,170px);
+  font-size:clamp(34px,11.5vw,160px);
   letter-spacing:.04em;line-height:.95;
   text-align:center;color:var(--crimson);
   user-select:none;
 }
+#introName .ln{display:block}
 #introName .ch{display:inline-block;will-change:transform,opacity}
 #introName .sp{display:inline-block;width:.32em}
 .introHint{
@@ -306,7 +307,7 @@ body{
 
 <!-- ============ Board 1 — name intro ============ -->
 <div id="intro" class="active" role="button" tabindex="0" aria-label="Enter the site">
-  <h1 id="introName">ANUGRAHA JAYAKUMAR</h1>
+  <h1 id="introName"><span class="ln">ANUGRAHA</span><span class="ln">JAYAKUMAR</span></h1>
   <div class="introHint">Click to enter</div>
 </div>
 
@@ -612,14 +613,17 @@ body{
 
   // split into letters once, so each can fly off on its own
   (function split(){
-    var text = nameEl.textContent.trim();
-    nameEl.textContent = '';
-    for(var i=0;i<text.length;i++){
-      var s = document.createElement('span');
-      if(text[i] === ' '){ s.className = 'sp'; }
-      else { s.className = 'ch'; s.textContent = text[i]; }
-      nameEl.appendChild(s);
-    }
+    // one line per word, letters inside each so they can fly off separately
+    Array.prototype.forEach.call(nameEl.querySelectorAll('.ln'), function(line){
+      var text = line.textContent.trim();
+      line.textContent = '';
+      for(var i=0;i<text.length;i++){
+        var sp = document.createElement('span');
+        sp.className = 'ch';
+        sp.textContent = text[i];
+        line.appendChild(sp);
+      }
+    });
   })();
 
   function enter(){

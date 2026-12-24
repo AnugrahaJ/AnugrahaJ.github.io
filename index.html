@@ -1,567 +1,761 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Anugraha Jayakumar Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-
-    <link rel="stylesheet" href="css/aos.css">
-
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anugraha Jayakumar — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --crimson:#C9282D;
+  --bg:#0A0A0B;
+  --card:#141417;
+  --card-2:#1C1C21;
+  --border:#2F2F35;
+  --border-2:#35353E;
+  --text:#F5F5F3;
+  --text-2:#9A9A97;
+  --text-3:#c8c8c5;
+  --cyan:#22D3EE;
+  --amber:#F0B429;
+  --page:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+a{color:inherit}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:var(--page);margin:0 auto;padding:0 40px}
+.screen{display:none}
+.screen.active{display:block}
 
-/*======================================
-//--//-->   ABOUT
-======================================*/
+/* ---------- Board 1: name intro ---------- */
+#intro{
+  position:fixed;inset:0;display:none;
+  align-items:center;justify-content:center;
+  cursor:pointer;background:var(--bg);z-index:50;
+}
+#intro.active{display:flex}
+#introName{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,12vw,170px);
+  letter-spacing:.04em;line-height:.95;
+  text-align:center;color:var(--crimson);
+  user-select:none;
+}
+#introName .ch{display:inline-block;will-change:transform,opacity}
+#introName .sp{display:inline-block;width:.32em}
+.introHint{
+  position:fixed;bottom:48px;left:0;right:0;text-align:center;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-2);animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
 
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+/* ---------- Board 2: picker ---------- */
+#picker{min-height:100vh;display:none;place-items:center;padding:80px 0}
+#picker.active{display:grid}
+.pickerInner{text-align:center;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pickerTitle{font-family:'Poppins',sans-serif;font-weight:700;font-size:44px;margin-bottom:46px}
+.tiles{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.tile{
+  background:none;border:0;padding:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  font-family:inherit;
+}
+.tile img{
+  width:190px;height:190px;object-fit:cover;border-radius:10px;display:block;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.tile span{
+  font-size:15px;font-weight:500;color:var(--text-2);
+  transition:color .22s ease;
+}
+.tile:hover img,.tile:focus-visible img{transform:translateY(-5px)}
+.tile:hover span,.tile:focus-visible span{color:var(--text)}
+.tile[data-profile="ai"]:hover img,.tile[data-profile="ai"]:focus-visible img{box-shadow:0 0 0 2px var(--crimson),0 10px 34px rgba(201,40,45,.45)}
+.tile[data-profile="finance"]:hover img,.tile[data-profile="finance"]:focus-visible img{box-shadow:0 0 0 2px var(--cyan),0 10px 34px rgba(34,211,238,.42)}
+.tile[data-profile="general"]:hover img,.tile[data-profile="general"]:focus-visible img{box-shadow:0 0 0 2px var(--amber),0 10px 34px rgba(240,180,41,.42)}
+
+/* ---------- shared nav ---------- */
+#app{display:none}
+#app.active{display:block}
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(10,10,11,.96) 60%,rgba(10,10,11,0));
+  backdrop-filter:blur(6px);
+}
+.navInner{
+  max-width:var(--page);margin:0 auto;padding:18px 40px;
+  display:flex;align-items:center;gap:34px;
+}
+.badge{
+  font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.07em;white-space:nowrap;
+  color:var(--crimson);border:1px solid var(--crimson);
+  padding:4px 11px 2px;border-radius:4px;text-decoration:none;
+}
+.navLinks{display:flex;gap:26px;margin-left:8px}
+.navLinks a{
+  color:var(--text);font-size:14.5px;font-weight:500;text-decoration:none;
+  padding:6px 12px;border:1px solid transparent;border-radius:4px;
+  transition:color .18s ease;
+}
+.navLinks a:hover{color:var(--crimson)}
+.navLinks a.current{border-color:var(--text)}
+.switcher{margin-left:auto;position:relative}
+.domainLabel{
+  display:flex;align-items:center;gap:9px;cursor:pointer;
+  background:var(--card);border:1px solid var(--border-2);border-radius:8px;
+  padding:7px 11px;font-family:inherit;
+  color:var(--crimson);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.14em;
+  transition:border-color .18s,box-shadow .18s;
+}
+.domainLabel:hover{border-color:var(--crimson);box-shadow:0 0 18px rgba(201,40,45,.3)}
+.domainLabel img{width:22px;height:22px;border-radius:4px;object-fit:cover}
+.domainLabel .caret{width:9px;height:9px;fill:none;stroke:var(--crimson);stroke-width:2;stroke-linecap:round;transition:transform .2s}
+.switcher.open .domainLabel .caret{transform:rotate(180deg)}
+.ddMenu{
+  position:absolute;right:0;top:calc(100% + 8px);min-width:214px;z-index:30;
+  background:var(--card-2);border:1px solid var(--border-2);border-radius:10px;
+  padding:6px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.6);
+}
+.switcher.open .ddMenu{display:block}
+.ddItem{
+  width:100%;display:flex;align-items:center;gap:11px;cursor:pointer;
+  background:none;border:0;border-radius:7px;padding:9px 10px;font-family:inherit;
+  color:var(--text);font-size:14px;font-weight:500;text-align:left;
+}
+.ddItem:hover{background:#26262C}
+.ddItem img{width:30px;height:30px;border-radius:5px;object-fit:cover}
+.ddItem[aria-current="true"]{color:var(--crimson)}
+.ddItem[aria-current="true"]:after{content:"●";margin-left:auto;font-size:9px}
+
+/* ---------- shared page furniture ---------- */
+.page h1.sec{font-family:'Poppins',sans-serif;font-weight:700;font-size:40px;letter-spacing:-.01em;margin-bottom:28px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--crimson)}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;border-radius:999px;
+  font-weight:600;text-decoration:none;padding:13px 28px;font-size:16px;
 }
 
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
+/* ---------- Home ---------- */
+.hero{position:relative;height:700px;overflow:hidden;margin-bottom:8px}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroWash{position:absolute;inset:0}
+.w1{background:linear-gradient(90deg,rgba(10,10,11,.93) 0%,rgba(10,10,11,.74) 38%,rgba(10,10,11,.28) 68%,rgba(10,10,11,.12) 100%)}
+.w2{background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,.04) 30%,rgba(10,10,11,.1) 62%,rgba(10,10,11,.88) 100%)}
+.w3{background:rgba(201,40,45,.07);mix-blend-mode:overlay}
+.heroText{position:absolute;left:0;top:168px;width:620px;display:flex;flex-direction:column;gap:22px}
+.heroText h2{font-family:'Poppins',sans-serif;font-weight:700;font-size:72px;line-height:1.02;letter-spacing:-.02em}
+.heroText p{font-size:17px;line-height:1.7;color:var(--text-3)}
+.heroBtns{display:flex;gap:14px;margin-top:6px}
+.btnWhite{background:var(--text);color:#0A0A0B;border-radius:4px;padding:13px 28px}
+.btnGrey{background:rgba(125,125,130,.42);color:var(--text);border-radius:4px;padding:13px 28px}
+.rowTitle{font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;color:var(--crimson);margin:34px 0 20px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pick{color:var(--text);background:#17171A;border:1px solid #2A2A2E;border-radius:7px;overflow:hidden;text-decoration:none;display:block;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pick:hover{border-color:var(--crimson);box-shadow:0 0 28px rgba(201,40,45,.32);transform:translateY(-3px)}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pick span{display:block;padding:11px 10px;font-size:13px;font-weight:600;text-align:center}
 
-.about-mf .about-img img {
-  margin-left: 10px;
-}
+/* ---------- Experience ---------- */
+.job{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:30px 34px;max-width:900px}
+.job .date{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);font-weight:600}
+.job h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:25px;margin:8px 0 4px}
+.job .where{color:var(--text-2);font-size:16px;margin-bottom:16px}
+.job ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:11px}
+.job li{font-size:16px;line-height:1.72;color:var(--text-3)}
 
-/* Animation styles */
-#typing-animation {
-  position: relative;
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
-}
+/* ---------- Experience timeline ---------- */
+.tl{position:relative;padding:6px 0 10px}
+.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
+  background:linear-gradient(180deg,transparent 0,var(--crimson) 6%,var(--crimson) 94%,transparent 100%)}
+.tlItem{display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;margin-bottom:26px}
+.tlNode{display:flex;justify-content:center}
+.tlNode i{width:14px;height:14px;border-radius:50%;background:var(--crimson);
+  box-shadow:0 0 14px rgba(201,40,45,.85);position:relative;z-index:2}
+.tlDate{font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--crimson)}
+.tlItem.a .tlDate{padding-left:10px}
+.tlItem.b .tlDate{text-align:right;padding-right:10px}
+.jobCard{background:var(--card);border:1px solid var(--crimson);border-radius:12px;padding:22px 24px;
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+.jobCard:hover{border-color:var(--crimson);box-shadow:0 0 30px rgba(201,40,45,.28);transform:translateY(-3px)}
+.jobCard h3{font-family:'Poppins',sans-serif;font-weight:600;font-size:20px;line-height:1.3}
+.jobCard .org{color:var(--text-2);font-size:15px;margin-top:5px}
+.jobCard .caps{color:var(--crimson);font-size:13px;font-weight:600;margin:11px 0 10px;letter-spacing:.01em}
+.jobCard p{font-size:15px;line-height:1.72;color:var(--text-3)}
+.present{display:inline-block;background:var(--crimson);border-radius:999px;padding:3px 10px;
+  font-size:10px;font-weight:700;letter-spacing:.12em;margin-left:10px;vertical-align:middle}
 
-#typing-animation:before {
-  content: "";
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
+/* ---------- Skills ---------- */
+.skillGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skillCard{
+  background:var(--card);border:1px solid var(--crimson);border-radius:12px;padding:24px;
+  transition:box-shadow .2s,transform .2s;
 }
-
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
+.skillCard:hover{box-shadow:0 0 34px rgba(201,40,45,.38);transform:translateY(-3px)}
+.skillCard h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;margin-bottom:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--border-2);background:var(--card-2);border-radius:999px;
+  padding:5px 12px;font-size:13px;color:var(--text-3);
+  transition:border-color .18s,color .18s,box-shadow .18s;
 }
+.chip:hover{border-color:var(--crimson);color:var(--text);box-shadow:0 0 14px rgba(201,40,45,.45)}
 
-@keyframes typing-cursor {
-  from { width: 5px; }
-  to { width: 0; }
+/* ---------- Projects ---------- */
+.projGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--crimson);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.proj:hover{border-color:var(--crimson);box-shadow:0 0 34px rgba(201,40,45,.38);transform:translateY(-4px)}
+.projMore:hover{border-color:var(--crimson);box-shadow:0 0 30px rgba(201,40,45,.3)}
+.proj img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.proj .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;line-height:1.3}
+.proj .links{margin-top:auto;display:flex;gap:14px;font-size:14px;font-weight:600}
+.proj .links a{color:var(--crimson);text-decoration:none}
+.proj .links a:hover{text-decoration:underline}
+.projMore{
+  border:1px dashed var(--border-2);background:none;border-radius:12px;padding:30px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;
 }
+.projMore p{color:var(--text-2);font-size:14.5px;line-height:1.6}
+.fun{display:flex;gap:24px;align-items:center;background:var(--card);border:1px solid var(--crimson);border-radius:12px;padding:20px 24px;width:100%;transition:box-shadow .2s,transform .2s}
+.fun:hover{box-shadow:0 0 34px rgba(201,40,45,.38);transform:translateY(-3px)}
+.fun .mid{flex:1;min-width:0}
+.fun .ends{margin-left:auto;display:flex;flex-direction:column;gap:9px;flex:0 0 auto}
+.fun .ends a{display:inline-flex;justify-content:center;font-size:14px;font-weight:600;color:var(--crimson);text-decoration:none;border:1px solid var(--border-2);border-radius:999px;padding:9px 22px;white-space:nowrap}
+.fun .ends a:hover{border-color:var(--crimson);box-shadow:0 0 16px rgba(201,40,45,.3)}
+.fun .thumb{width:170px;height:110px;border-radius:8px;object-fit:cover;border:1px solid var(--border-2);flex:0 0 170px;display:block}
+.live{display:inline-block;background:#3A3A42;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;letter-spacing:.1em;margin-left:8px;vertical-align:middle}
 
-/* project image zoom effect */
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.3s ease-out;
+/* ---------- Certifications ---------- */
+.certGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cert{background:#17171A;border:1px solid var(--crimson);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cert:hover{border-color:var(--crimson);box-shadow:0 0 30px rgba(201,40,45,.3);transform:translateY(-3px)}
+.seal{width:46px;height:46px;border-radius:9px;background:#1d1d22;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.seal svg{width:22px;height:22px;fill:none;stroke:var(--crimson);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cert .issuer{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDEDEA;font-weight:600}
+.cert h3{font-family:'Poppins',sans-serif;font-weight:600;font-size:19px;line-height:1.35}
+.cert p{font-size:14px;line-height:1.6;color:var(--text-2)}
+.cert .chips{margin-top:2px}
+.certBtn{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--text);background:var(--crimson);border-radius:4px;padding:9px 18px}
+
+/* ---------- Education ---------- */
+.ladder{position:relative;padding-left:4px}
+.ladder:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--crimson)}
+.step{position:relative;margin-bottom:22px}
+.step:before{content:"";position:absolute;left:-6px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--crimson);box-shadow:0 0 14px rgba(201,40,45,.85);z-index:2}
+.step:after{content:"";position:absolute;left:8px;top:32px;height:1px;background:linear-gradient(to right,#2A2A2E,var(--crimson))}
+.step:nth-child(1):after{width:32px}
+.step:nth-child(2):after{width:162px}
+.step:nth-child(3):after{width:292px}
+.step .card{background:var(--card);border:1px solid var(--crimson);border-radius:12px;padding:24px 26px;max-width:720px;transition:box-shadow .18s,transform .18s}
+.step .card:hover{box-shadow:0 0 34px rgba(201,40,45,.38);transform:translateY(-3px)}
+.step .meta span{display:inline-block;font-size:12.5px;color:#C8C8C5;background:#1C1C20;border:1px solid var(--border);border-radius:999px;padding:6px 13px;margin-right:8px}
+.step:nth-child(1){padding-left:40px}
+.step:nth-child(2){padding-left:170px}
+.step:nth-child(3){padding-left:300px}
+.step h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:21px}
+.step .where{color:var(--text-2);font-size:15px;margin:5px 0 9px}
+.step .meta{font-size:14.5px;color:var(--text-3)}
+.badge-high{background:var(--crimson);border-radius:999px;padding:3px 11px;font-size:10.5px;font-weight:700;letter-spacing:.12em;margin-left:9px;vertical-align:middle}
+
+/* ---------- Contact ---------- */
+.contactTop{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:34px}
+.rule{width:300px;height:2px;background:var(--crimson)}
+.contactBtns{display:flex;gap:14px;margin-top:14px}
+.btnCrimson{background:var(--crimson);color:var(--text);box-shadow:0 0 18px rgba(201,40,45,.7),0 0 46px rgba(201,40,45,.4)}
+.btnPale{background:#55555F;color:var(--text);border:1px solid #9A9AA8;box-shadow:0 0 16px rgba(190,190,210,.35)}
+.contactGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch;max-width:1080px;margin:0 auto}
+.profCard{background:var(--card-2);border:1px solid var(--border-2);border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.profCard h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:31px;letter-spacing:-.01em}
+.profCard .role{font-size:18px;color:var(--text-2)}
+.profPhoto{float:left;width:143px;height:171px;border-radius:18px;object-fit:cover;border:1px solid var(--border-2);margin:6px 24px 12px 0;shape-outside:margin-box}
+.profBio{font-size:17px;line-height:1.8;color:#cdcdca}
+.eduLine{padding-top:14px;border-top:1px solid #1f1f23;font-size:15.5px;color:var(--text-2)}
+.btnLinked{align-self:flex-start;background:#0A66C2;color:var(--text);box-shadow:0 0 16px rgba(10,102,194,.55);padding:11px 24px;font-size:15.5px}
+.rows{display:flex;flex-direction:column;justify-content:center;gap:7px}
+.crow{
+  display:flex;align-items:center;gap:16px;background:var(--card-2);border:1px solid var(--border-2);
+  border-radius:18px;padding:24px 28px;text-decoration:none;font-size:19px;font-weight:500;color:var(--text);
 }
+.crow:hover{background:#24242A;border-color:var(--crimson);box-shadow:0 0 26px rgba(201,40,45,.22)}
+.crow svg{width:23px;height:23px;fill:var(--crimson);flex:0 0 23px}
+.note{margin-top:12px;font-size:17px;color:var(--text-2)}
 
-.zoom-effect:hover {
-  transform: scale(1.1);
+/* page stubs — filled in later stages */
+.page{display:none;padding:56px 0 110px}
+.page.current{display:block}
+.stub{
+  border:1px dashed var(--border-2);border-radius:14px;
+  padding:60px;text-align:center;color:var(--text-2);
 }
-
-/* ======================================
-   SKILLS TAG/PILL STYLE
-====================================== */
-.skills-section {
-  margin-top: 1.5rem;
-}
-
-.skills-group {
-  margin-bottom: 1rem;
-}
-
-.skills-group-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #ffbd39;
-  margin-bottom: 0.5rem;
-  display: block;
-}
-
-.skills-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.skill-pill {
-  background-color: rgba(255, 189, 57, 0.12);
-  border: 1px solid rgba(255, 189, 57, 0.35);
-  color: #e0e0e0;
-  border-radius: 20px;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-/* ======================================
-   PROJECTS 2x2 GRID
-====================================== */
-.projects-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-card .blog-entry {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-/* ======================================
-   EXPERIENCE SECTION
-====================================== */
-.section-label {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #ffbd39;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.25rem;
-  display: block;
-}
-
+.stub h2{font-family:'Poppins',sans-serif;font-weight:700;font-size:40px;color:var(--text);margin-bottom:10px}
 </style>
+</head>
+<body>
 
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	  
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Anugraha Jayakumar</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
+<!-- ============ Board 1 — name intro ============ -->
+<div id="intro" class="active" role="button" tabindex="0" aria-label="Enter the site">
+  <h1 id="introName">ANUGRAHA JAYAKUMAR</h1>
+  <div class="introHint">Click to enter</div>
+</div>
 
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-
-
-    <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-    	<div class="container">
-			<div class="row">
-				<div class="row d-flex align-items-stretch">
-					<div class="col-md-6 col-lg-5 d-flex">
-						<div class="img-about img d-flex align-items-stretch">
-							<div class="overlay">
-								<div class="row">
-									<div class="col-sm-6 col-md-5">
-									  <div class="about-img">
-										<img src="images/about-me.PNG" class="img-fluid rounded b-shadow-a" alt="">
-									  </div>
-									</div>
-									<div class="col-sm-6 col-md-7">
-									  <div class="about-info">
-										<p><span class="title-s">Name: </span> <span>Anugraha Jayakumar</span></p>
-										<p><span class="title-s">Experience: </span> <span>1 Year 6 Months</span></p>
-										<p><span class="title-s">Location: </span> <span>Chennai / Bangalore / Hyderabad</span></p>
-									  </div>
-									</div>
-								  </div>
-
-								<div class="skills-section">
-									<p class="title-s">Skills</p>
-
-									<div class="skills-group">
-										<span class="skills-group-label">Languages</span>
-										<div class="skills-pills">
-											<span class="skill-pill">Python</span>
-											<span class="skill-pill">SQL</span>
-											<span class="skill-pill">R</span>
-										</div>
-									</div>
-
-									<div class="skills-group">
-										<span class="skills-group-label">Machine Learning</span>
-										<div class="skills-pills">
-											<span class="skill-pill">scikit-learn</span>
-											<span class="skill-pill">Regression</span>
-											<span class="skill-pill">Classification</span>
-											<span class="skill-pill">Feature Engineering</span>
-										</div>
-									</div>
-
-									<div class="skills-group">
-										<span class="skills-group-label">GenAI &amp; LLM</span>
-										<div class="skills-pills">
-											<span class="skill-pill">Groq API</span>
-											<span class="skill-pill">LLaMA 3.3</span>
-											<span class="skill-pill">Prompt Engineering</span>
-										</div>
-									</div>
-
-									<div class="skills-group">
-										<span class="skills-group-label">Visualisation &amp; BI</span>
-										<div class="skills-pills">
-											<span class="skill-pill">Power BI</span>
-											<span class="skill-pill">Tableau</span>
-											<span class="skill-pill">Matplotlib</span>
-											<span class="skill-pill">Seaborn</span>
-										</div>
-									</div>
-
-									<div class="skills-group">
-										<span class="skills-group-label">Tools</span>
-										<div class="skills-pills">
-											<span class="skill-pill">Git/GitHub</span>
-											<span class="skill-pill">Jupyter Notebook</span>
-											<span class="skill-pill">EasyOCR</span>
-											<span class="skill-pill">MS Excel</span>
-										</div>
-									</div>
-								</div>
-
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								
-								<h1 class="big">About</h1>
-								<h2 class="mb-4">About Me</h2>
-								
-								<p>Data scientist with 1 year of professional experience at NielsenIQ, where I worked with ML pipelines, OCR-based product classification, and large-scale FMCG data. I bring an economics foundation (M.Sc. Economics, NMIMS Mumbai) to data problems — translating analytical rigour into machine learning models, automated insight generation, and clean, actionable reporting. I'm comfortable across the full pipeline, from data validation and feature engineering to LLM-powered business summaries and agentic querying layers. Currently based in Chennai and open to opportunities in Bangalore and Hyderabad.</p>
-
-								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Profile:</span> <span>Data Scientist &amp; Analytics</span></li>
-									<li class="d-flex"><span>Education:</span> <span>M.Sc. Economics, NMIMS Mumbai</span></li>
-									<li class="d-flex"><span>Languages:</span> <span>English, Hindi, Malayalam, Tamil</span></li>
-									<li class="d-flex"><span>Tech Stack:</span> <span>Python, SQL, Power BI, Tableau, scikit-learn, Groq API, LLaMA, Prompt Engineering</span></li>
-									<li class="d-flex"><span>Interest:</span> <span>Weightlifting, Cooking, Home Decor</span></li>
-								</ul>
-							</div>
-						</div>
-
-						<div class="counter-wrap ftco-animate d-flex mt-md-3">
-							<div class="text">
-								<p><a href="https://www.linkedin.com/in/anugraha-jayakumar-9b751424b" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-    </section>
-
-
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Data scientist with an economics post-graduate background and hands-on experience building ML pipelines, OCR-based classification tools, and LLM-powered analytics. Proficient in Python, SQL, scikit-learn, Power BI, and Tableau, with domain depth in FMCG retail data.</p>
-          </div>
-        </div>
-
-		<!-- EXPERIENCE -->
-		<div class="row">
-			<h1 class="big-4">Experience</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-
-		<div class="row">
-			<div class="col-md-12">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">May 2025 - June 2026</span>
-					<h2>Data Processing Analyst</h2>
-					<span class="position">NielsenIQ, Chennai</span>
-					<ul class="mt-3">
-						<li>Validated and cleaned large-scale Italian supermarket retail data across class and macro-class product hierarchies, maintaining data integrity within NielsenIQ's central European database.</li>
-						<li>Contributed to the deployment and validation of a Python-based product-classification tool (EasyOCR, PyTorch, Transformers) that extracts product text from retail flyer images and delivers confidence-ranked category predictions — verified functionality across team installations and led the validation process that confirmed accuracy before team-wide rollout.</li>
-						<li>Collaborated cross-functionally to identify and resolve data inconsistencies, ensuring downstream reporting accuracy for European FMCG clients.</li>
-						<li>Recognised with the Best Quality Award twice within the first year for delivering consistently high-accuracy data validation in a high-volume retail data environment.</li>
-						<li>Selected for the Efficiency Committee just two months after joining, based on demonstrated analytical rigour and initiative during the onboarding period.</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-
-		<br>
-		<br>
-
-		<!-- INTERNSHIPS -->
-		<div class="row">
-			<h1 class="big-4">Internships</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-			<div class="col-md-6">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">May–July 2023</span>
-					<h2>Research Intern</h2>
-					<span class="position">Trumsy, Delhi</span>
-					<ul class="mt-3">
-						<li>Worked as a research intern to understand the screen-time usage of tweens (aged 7 to 12) by conducting surveys with parents, collecting and analysing data, and preparing a report based on the acquired data.</li>
-					</ul>
-				</div>
-			</div>
-
-			<div class="col-md-6">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">Feb–April 2023</span>
-					<h2>Business Analyst Intern</h2>
-					<span class="position">Finlatics, Mumbai</span>
-					<ul class="mt-3">
-						<li>Applied data analytics to research projects in Consumer Goods, Banking, and E-Commerce sectors.</li>
-						<li>Developed interactive Power BI dashboards for data visualization.</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-
-		<br>
-		<br>
-
-		<!-- EDUCATION -->
-		<div class="row">
-			<h1 class="big-4">Education</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-    		<div class="col-md-6">
-    			<div class="resume-wrap ftco-animate">
-    				<span class="date">2022–2024</span>
-    				<h2>M.Sc. Economics</h2>
-    				<span class="position">NMIMS, Mumbai</span>
-    				<p class="mt-4">CGPA: 3.1/4</p>
-    			</div>
-    		</div>
-
-    		<div class="col-md-6">
-    			<div class="resume-wrap ftco-animate">
-    				<span class="date">2019–2022</span>
-    				<h2>B.A. Corporate Economics</h2>
-    				<span class="position">Women's Christian College, Chennai</span>
-    				<p class="mt-4">CGPA: 8.5/10</p>
-    			</div>
-			</div>
-    	</div>
-
-    	<div class="row justify-content-center mt-5">
-    		<div class="col-md-6 text-center ftco-animate">
-    			<p><a href="https://docs.google.com/document/d/1zOWO-em0c1kWcSq9uuTKZipJ62ZIPtKaqaUxxSunZ-U/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary py-4 px-5">Download CV</a></p>
-    		</div>
-    	</div>
-    	</div>
-    </section>
-
-
-    <section class="ftco-section" id="project-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Projects</h1>
-            <h2 class="mb-4">Projects</h2>
-            <p>Data Science, Machine Learning &amp; Analytics projects across FMCG, retail, HR, and finance.</p>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- Project 1: FMCG Sales Intelligence -->
-<div class="project-card ftco-animate">
-  <div class="blog-entry justify-content-end">
-    <a href="https://github.com/AnugrahaJ/favorita-sales-intelligence-tool" target="_blank" rel="noopener noreferrer" class="block-20 zoom-effect" style="background-image: url('images/proj_1.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; height: 285px; display: block; width: 100%; border-radius: 6px;">
-    </a>
-    <div class="text mt-3 float-right d-block">
-      <h3 class="heading"><a href="https://github.com/AnugrahaJ/favorita-sales-intelligence-tool" target="_blank" rel="noopener noreferrer">AI-Powered FMCG Sales Intelligence Tool</a></h3>
-      <p>End-to-end sales forecasting on the Favorita retail dataset. Built a Linear Regression model with lag features (RMSE reduced from ~1,790 to ~1,199), integrated Groq API with LLaMA 3.3 70B for automatic natural-language business insights, and added an agentic querying layer for natural-language dataframe exploration.</p>
+<!-- ============ Board 2 — picker (no nav, by design) ============ -->
+<section id="picker">
+  <div class="pickerInner">
+    <h2 class="pickerTitle">Who&rsquo;s watching?</h2>
+    <div class="tiles">
+      <button class="tile" data-profile="ai" data-label="AI &amp; LLMs">
+        <img src="visuals/ai-tile.png" alt="AI and LLM domain profile">
+        <span>AI &amp; LLM Domain</span>
+      </button>
+      <button class="tile" data-profile="finance" data-label="Finance">
+        <img src="visuals/finance-tile.png" alt="Finance domain profile">
+        <span>Finance Domain</span>
+      </button>
+      <button class="tile" data-profile="general" data-label="General">
+        <img src="visuals/general-tile.png" alt="General domain profile">
+        <span>General Domain</span>
+      </button>
     </div>
   </div>
-</div>
-          <!-- Project 2: Product Category Classifier -->
-          <div class="project-card ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/AnugrahaJ/product-category-classifier" target="_blank" rel="noopener noreferrer" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; height: 270px; display: block; width: 100%; border-radius: 6px;">
-              </a>
-              <div class="text mt-3 float-right d-block">
-                <h3 class="heading"><a href="https://github.com/AnugrahaJ/product-category-classifier" target="_blank" rel="noopener noreferrer">Product Category Classifier from Package Images</a></h3>
-                <p>OCR + ML pipeline mirroring the enterprise tool validated at NielsenIQ. Uses EasyOCR to extract product text from images, then a TF-IDF + Logistic Regression classifier to predict product category with confidence-ranked suggestions. Built on the Open Food Facts dataset; extended to a pretrained Transformer model for comparison.</p>
-              </div>
-            </div>
-          </div>
+</section>
 
-          <!-- Project 3: Employee Attrition -->
-          <div class="project-card ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/AnugrahaJ/Employee-Attrition-Prediction-Model" target="_blank" rel="noopener noreferrer" class="block-20 zoom-effect" style="background-image: url('images/proj_2.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; height: 260px; display: block; width: 100%; border-radius: 6px;">
-              </a>
-              <div class="text mt-3 float-right d-block">
-                <h3 class="heading"><a href="https://github.com/AnugrahaJ/Employee-Attrition-Prediction-Model" target="_blank" rel="noopener noreferrer">Employee Attrition Prediction Model</a></h3>
-                <p>Predictive ML classification model built in R to assess employee attrition risk based on job satisfaction, performance, workload, and salary. Identifies key drivers of attrition to support data-driven HR decisions.</p>
-              </div>
-            </div>
-          </div>
+<!-- ============ The seven inner pages ============ -->
+<div id="app">
+  <header class="nav">
+    <nav class="navInner">
+      <a class="badge" href="#" data-picker="1">Anugraha Jayakumar</a>
+      <div class="navLinks">
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="experience">Experience</a>
+        <a href="#" data-page="skills">Skills</a>
+        <a href="#" data-page="projects">Projects</a>
+        <a href="#" data-page="certifications">Certifications</a>
+        <a href="#" data-page="education">Education</a>
+        <a href="#" data-page="contact">Contact</a>
+      </div>
+      <div class="switcher" id="switcher">
+        <button class="domainLabel" id="domainLabel" aria-haspopup="true" aria-expanded="false">
+          <img id="domainTile" src="visuals/ai-tile.png" alt="">
+          <span id="domainText">AI &amp; LLMs</span>
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+        </button>
+        <div class="ddMenu" id="ddMenu">
+          <button class="ddItem" data-switch="ai"><img src="visuals/ai-tile.png" alt="">AI &amp; LLM Domain</button>
+          <button class="ddItem" data-switch="finance"><img src="visuals/finance-tile.png" alt="">Finance Domain</button>
+          <button class="ddItem" data-switch="general"><img src="visuals/general-tile.png" alt="">General Domain</button>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-          <!-- Project 4: Credit Card Dashboard -->
-          <div class="project-card ftco-animate">
-          	<div class="blog-entry">
-              <a href="https://github.com/AnugrahaJ/Credit-Card-Transaction-Dashboard-" target="_blank" rel="noopener noreferrer" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; height: 260px; display: block; width: 100%; border-radius: 6px;">
-              </a>
-              <div class="text mt-3 float-right d-block">
-                <h3 class="heading"><a href="https://github.com/AnugrahaJ/Credit-Card-Transaction-Dashboard-" target="_blank" rel="noopener noreferrer">Credit Card Transaction Dashboard</a></h3>
-                <p>Power BI dashboard tracking transaction trends, customer segments, and financial health through spending patterns and balance metrics. Surfaces insights across income groups and card categories to guide business strategy.</p>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- end projects-grid -->
-
-	  </div>
-    </section>
-
-	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
-	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>More projects on<span> Github  </span> </h2>
-					<div class="heading"> <h4> I love to solve business problems &amp; uncover hidden data stories </h4>
-					<br>
-					<p><a href="https://github.com/AnugrahaJ" class="btn btn-primary py-3 px-5">GitHub</a></p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Contact</h1>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
+  <main class="wrap">
+    <section class="page current" data-page="home">
+      <div class="hero">
+        <video class="heroVid" autoplay muted loop playsinline>
+          <source src="visuals/hero.mp4" type="video/mp4">
+        </video>
+        <div class="heroWash w1"></div>
+        <div class="heroWash w2"></div>
+        <div class="heroWash w3"></div>
+        <div class="heroText">
+          <span class="eyebrow" id="heroEyebrow">AI &amp; LLMs</span>
+          <h2>Data<br>Scientist</h2>
+          <p>Economics post-graduate, now a data science consultant, with a year of retail data work and five projects behind it. Open to roles in Bangalore, Hyderabad and Chennai.</p>
+          <div class="heroBtns">
+            <a class="pill btnWhite" href="CV/resume-ai.pdf" data-resume target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A0A0B" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Resume</a>
+            <a class="pill btnGrey" href="https://www.linkedin.com/in/anugraha-jayakumar-9b751424b" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5F5F3" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="9.9" r="2.7"/><path d="M7.3 17.8a5 5 0 0 1 9.4 0"/></svg>LinkedIn</a>
           </div>
         </div>
+      </div>
+      <h2 class="rowTitle">Top Picks for You</h2>
+      <div class="picks">
+        <a class="pick" href="#" data-page="experience"><img src="visuals/experience.jpg" alt=""><span>Experience</span></a>
+        <a class="pick" href="#" data-page="projects"><img src="visuals/projects-ai.jpg" alt=""><span>Projects</span></a>
+        <a class="pick" href="#" data-page="skills"><img src="visuals/skills.jpg" alt=""><span>Skills</span></a>
+        <a class="pick" href="#" data-page="certifications"><img src="visuals/certifications.jpg" alt=""><span>Certifications</span></a>
+        <a class="pick" href="#" data-page="education"><img src="visuals/education.jpg" alt=""><span>Education</span></a>
+        <a class="pick" href="#" data-page="contact"><img src="visuals/contacts.jpg" alt=""><span>Contact</span></a>
+      </div>
+    </section>
 
-        <div class="row d-flex contact-info mb-5">
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-map-signs"></span>
-          		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>Alappuzha, Kerala -690503</p>
-	          </div>
+    <section class="page" data-page="experience">
+      <div class="contactTop" style="margin-bottom:30px">
+        <h1 class="sec" style="margin:0">Experience</h1>
+        <div class="rule"></div>
+      </div>
+      <div class="tl">
+        <div class="tlItem a"><div class="jobCard"><h3>Data Science Consultant<span class="present">PRESENT</span></h3><div class="org">AyurNiketan Hospital, Punalur, Kerala · Contract</div><div class="caps">Patient Segmentation | Demand Analysis | WhatsApp Bot</div><p>Building a patient segmentation model from hospital management system data to identify lapsed patients and drive targeted WhatsApp re-engagement. Building a medicine demand and inventory analysis from pharmacy sales data to support stock planning. Developing a consent-based WhatsApp bot for follow-ups and feedback, compliant with India&rsquo;s DPDP Act.</p></div><div class="tlNode"><i></i></div><div class="tlDate">Sep 2026 – Present</div></div>
+        <div class="tlItem b"><div class="tlDate">May 2025 – Jun 2026</div><div class="tlNode"><i></i></div><div class="jobCard"><h3>Data Operations Analyst</h3><div class="org">NielsenIQ, Chennai</div><div class="caps">Data Validation | OCR Pipeline QA | FMCG Retail</div><p>Coded and validated pricing, promotion and product classification data for around 850 products a day from Italian supermarket flyers. Quality gate for a Python product-classification pipeline (EasyOCR, PyTorch, Transformers), leading final accuracy validation before rollout. Recognised with the Best Quality Award within the first six months for consistently high data accuracy across validation cycles.</p></div></div>
+                <div class="tlItem a"><div class="jobCard"><h3>Research Analyst Intern</h3><div class="org">Trumsy, Delhi</div><div class="caps">Research | Trend Analysis | Reporting</div><p>Conducted structured research and trend analysis on screen-time behaviour in tweens; documented patterns and supported report creation for internal teams.</p></div><div class="tlNode"><i></i></div><div class="tlDate">May – Jul 2023</div></div>
+        <div class="tlItem b"><div class="tlDate">Feb – Apr 2023</div><div class="tlNode"><i></i></div><div class="jobCard"><h3>Business Analyst Intern</h3><div class="org">Finlatics, Mumbai</div><div class="caps">Analytics | Power BI | Consumer Goods</div><p>Analytics across consumer goods, banking and e-commerce projects, with interactive Power BI dashboards.</p></div></div>
+        <div class="tlItem a"><div class="jobCard"><h3>Finance Intern</h3><div class="org">Hedge Equities, Kochi</div><div class="caps">Equity Research | Market Analysis</div><p>Tracked and analysed daily market dynamics, and completed a fundamental analysis of State Bank of India as the closing project.</p></div><div class="tlNode"><i></i></div><div class="tlDate">2021</div></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="skills">
+      <div class="contactTop" style="margin-bottom:30px">
+        <h1 class="sec" style="margin:0">Skills</h1>
+        <div class="rule"></div>
+      </div>
+      <div class="skillGrid">
+        <div class="skillCard"><h3>Programming &amp; Querying</h3><div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">SQL</span><span class="chip">CTEs</span><span class="chip">Window Functions</span><span class="chip">Joins</span><span class="chip">R</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span></div></div>
+        <div class="skillCard"><h3>Machine Learning</h3><div class="chips"><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">Decision Trees</span><span class="chip">Random Forest</span><span class="chip">Neural Networks</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Clustering</span><span class="chip">Time-Series Forecasting</span><span class="chip">Feature Engineering</span><span class="chip">Predictive Modelling</span><span class="chip">Model Evaluation</span></div></div>
+        <div class="skillCard"><h3>GenAI &amp; NLP</h3><div class="chips"><span class="chip">Groq API</span><span class="chip">LLaMA 3.3 70B</span><span class="chip">LangChain</span><span class="chip">Prompt Engineering</span><span class="chip">Agentic AI Workflows</span><span class="chip">Tool Calling</span><span class="chip">Embeddings</span><span class="chip">RAG</span><span class="chip">HuggingFace Transformers</span><span class="chip">Text Classification</span><span class="chip">LLM Evaluation</span><span class="chip">Explainable AI (SHAP)</span></div></div>
+        <div class="skillCard"><h3>Statistics &amp; Econometrics</h3><div class="chips"><span class="chip">Hypothesis Testing</span><span class="chip">Regression Analysis</span><span class="chip">Statistical Modelling</span><span class="chip">Probability</span><span class="chip">A/B Testing</span><span class="chip">Econometrics</span></div></div>
+        <div class="skillCard"><h3>Visualisation &amp; BI</h3><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">MS Excel (Advanced)</span></div></div>
+        <div class="skillCard"><h3>Tools &amp; Deployment</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Git &amp; GitHub</span><span class="chip">Jupyter Notebook</span><span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Documentation</span></div></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="projects">
+      <div class="contactTop" style="margin-bottom:30px">
+        <h1 class="sec" style="margin:0">Spotlight Builds</h1>
+        <div class="rule"></div>
+      </div>
+      <div class="projGrid">
+        <div class="proj"><img src="visuals/willy.jpg" alt=""><div class="body"><h3>Willy — Ingredient-Aware Shopping Assistant</h3><div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">LangChain</span><span class="chip">Groq</span><span class="chip">LLM evaluation</span></div><div class="links"><a href="https://github.com/AnugrahaJ/llm-shopping-advisor" target="_blank" rel="noopener">GitHub</a><a href="https://willy-shopping-advisor.streamlit.app/" target="_blank" rel="noopener">Live app</a></div></div></div>
+        <div class="proj"><img src="visuals/attrition.png" alt=""><div class="body"><h3>Employee Attrition Prediction</h3><div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Classification</span><span class="chip">Power BI</span><span class="chip">LLM layer</span></div><div class="links"><a href="https://github.com/AnugrahaJ/Employee-Attrition-Prediction-Model" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj"><img src="visuals/credit-shap.jpg" alt=""><div class="body"><h3>Credit Default Radar</h3><div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">LightGBM</span><span class="chip">SHAP</span><span class="chip">FastAPI</span></div><div class="links"><a href="https://github.com/AnugrahaJ/Credit-Default-Radar" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj"><img src="visuals/classifier-card.jpg" alt=""><div class="body"><h3>Product Category Classifier</h3><div class="chips"><span class="chip">Python</span><span class="chip">EasyOCR</span><span class="chip">TF-IDF</span><span class="chip">Logistic Regression</span><span class="chip">DistilBERT</span></div><div class="links"><a href="https://github.com/AnugrahaJ/product-category-classifier" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj"><img src="visuals/favorita.jpg" alt=""><div class="body"><h3>Favorita Sales Intelligence</h3><div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Linear Regression</span><span class="chip">Groq API</span><span class="chip">LLaMA 3.3</span></div><div class="links"><a href="https://github.com/AnugrahaJ/favorita-sales-intelligence-tool" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="projMore"><svg style="width:34px;height:34px;fill:#9A9A97" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><p>Everything else I have built: smaller experiments, learning projects and work in progress</p><a class="pill btnGrey" href="https://github.com/AnugrahaJ" target="_blank" rel="noopener">Visit profile</a></div>
+      </div>
+      <h2 class="rowTitle">Just for fun</h2>
+      <div class="fun">
+        <img class="thumb" src="visuals/game-coder.jpg" alt="Hangman game screenshot">
+        <div class="mid">
+          <h3 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:19px">Game Coder<span class="live">LIVE</span></h3>
+          <p style="margin-top:10px;font-size:15.5px;line-height:1.7;color:var(--text-3)">Small games were the first thing I built while learning Python, and the point at which coding started being fun. A number guessing game and Hangman, put together as a Streamlit app.</p>
+        </div>
+        <div class="ends">
+          <a href="https://github.com/AnugrahaJ/GAMES_FOR_YOU" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://gamesforyou-9jsgyfxuq5zssg2vaebpts.streamlit.app/" target="_blank" rel="noopener">Play it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="certifications">
+      <div class="contactTop" style="margin-bottom:30px">
+        <h1 class="sec" style="margin:0">Certifications</h1>
+        <div class="rule"></div>
+      </div>
+      <div class="certGrid">
+        <a class="cert" href="https://drive.google.com/file/d/1d5SCJSx68dcb-VVjf3PuxVBtAazxmaav/view" target="_blank" rel="noopener"><span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M6 10v4.5c0 1.7 2.7 3 6 3s6-1.3 6-3V10"/><path d="M21 7.5V13"/></svg></span><span class="issuer">IIT Kanpur</span><h3>Advanced Data Analytics</h3><p>Applied analytics programme covering statistical modelling, machine learning and analytical problem solving.</p><div class="chips"><span class="chip">Statistical Modelling</span><span class="chip">Machine Learning</span><span class="chip">Analytical Problem Solving</span></div><span class="certBtn">View certificate</span></a>
+        <a class="cert" href="https://drive.google.com/file/d/1qieMdmBOl7iqFDoG2V62AWnLh1OvqLYq/view" target="_blank" rel="noopener"><span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="issuer">Google</span><h3>Google Data Analytics Certificate</h3><p>The full analytics workflow: asking the right question, preparing and cleaning data, analysis, visualisation and sharing findings.</p><div class="chips"><span class="chip">Data Preparation</span><span class="chip">Data Cleaning</span><span class="chip">Analysis</span><span class="chip">Visualisation</span><span class="chip">Sharing Findings</span></div><span class="certBtn">View certificate</span></a>
+        <a class="cert" href="https://drive.google.com/file/d/1vOLqAqCegYxvMlxQkejhcSDqwdki8Zx9/view" target="_blank" rel="noopener"><span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></span><span class="issuer">Google</span><h3>Google AI Essentials</h3><p>Working with generative AI in practice: prompting, using AI responsibly, and where it helps and where it does not.</p><div class="chips"><span class="chip">Prompting</span><span class="chip">Generative AI in Practice</span><span class="chip">Responsible AI Use</span></div><span class="certBtn">View certificate</span></a>
+      </div>
+    </section>
+
+    <section class="page" data-page="education">
+      <div class="contactTop" style="margin-bottom:30px">
+        <h1 class="sec" style="margin:0">Education</h1>
+        <div class="rule"></div>
+      </div>
+      <div class="ladder">
+        <div class="step"><div class="card">
+          <h3>MSc Economics<span class="badge-high">HIGHEST</span></h3>
+          <div class="where">Sarla Anil Modi School of Economics, NMIMS Mumbai</div>
+          <div class="meta"><span>2022–2024</span><span>CGPA 3.1/4.0</span></div>
+        </div></div>
+        <div class="step"><div class="card">
+          <h3>BA Corporate Economics</h3>
+          <div class="where">Women&rsquo;s Christian College, Chennai · University of Madras</div>
+          <div class="meta"><span>2019–2022</span><span>CGPA 3.4/4.0</span></div>
+        </div></div>
+        <div class="step"><div class="card">
+          <h3>Schooling — CBSE</h3>
+          <div class="where">International Indian School, Dammam, Saudi Arabia</div>
+          <div class="meta"><span>Class 10, 2017 · 10/10</span><span>Class 12 Commerce, 2019 · 9.37/10</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="contact">
+      <div class="contactTop">
+        <h1 class="sec" style="margin:0">Get In Touch</h1>
+        <div class="rule"></div>
+        <div class="contactBtns">
+          <a class="pill btnCrimson" href="https://www.linkedin.com/in/anugraha-jayakumar-9b751424b" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="pill btnPale" href="CV/resume-ai.pdf" data-resume target="_blank" rel="noopener"><svg style="width:17px;height:17px;fill:#F5F5F3" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L18.5 9H14zM8 13h8v1.6H8zm0 3.2h8v1.6H8z"/></svg>Resume</a>
+        </div>
+      </div>
+      <div class="contactGrid">
+        <div class="profCard">
+          <h3>Anugraha Jayakumar</h3>
+          <div class="role">Data Science Consultant (Contract)</div>
+          <div style="overflow:hidden">
+            <img class="profPhoto" src="visuals/photo.jpg" alt="Anugraha Jayakumar">
+            <p class="profBio">I hold an MSc in Economics from NMIMS, with experience in retail data operations at NielsenIQ, and I currently consult as a data scientist at Ayurniketan, an Ayurvedic hospital in Kerala. My toolkit includes Python, pandas, scikit-learn, LightGBM, SHAP, SQL, Excel, Power BI, and LLM tools like LangChain and the Groq API. Prediction is the part I enjoy, so my projects sit in forecasting, product classification and credit risk.</p>
           </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-phone2"></span>
-          		</div>
-          		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://+919150873925">+91 9150873925</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-paper-plane"></span>
-          		</div>
-          		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:anugrahajay6@gmail.com">anugrahajay6@gmail.com</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-globe"></span>
-          		</div>
-          		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="https://docs.google.com/document/d/1zOWO-em0c1kWcSq9uuTKZipJ62ZIPtKaqaUxxSunZ-U/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Resume Link</a></p>
-	          </div>
-          </div>
+          <div class="eduLine">MSc Economics, NMIMS Mumbai</div>
+          <div class="eduLine" style="padding-top:10px;border:0">English, Hindi, Malayalam, Tamil</div>
+          <a class="pill btnLinked" href="https://www.linkedin.com/in/anugraha-jayakumar-9b751424b" target="_blank" rel="noopener">View Profile</a>
+        </div>
+        <div class="rows">
+          <a class="crow" href="https://www.linkedin.com/in/anugraha-jayakumar-9b751424b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4v4l5-4h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 7.5h10v1.7H7zm0 3.4h10v1.7H7zm0 3.4h6v1.7H7z"/></svg>Message me on LinkedIn</a>
+          <a class="crow" href="mailto:anugraha9867@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 4.8-8-4.8V6l8 4.8L20 6z"/></svg>anugraha9867@gmail.com</a>
+          <a class="crow" href="https://github.com/AnugrahaJ" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub Projects</a>
+          <a class="crow" href="CV/resume-ai.pdf" data-resume target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L18.5 9H14zM8 13h8v1.6H8zm0 3.2h8v1.6H8z"/></svg>Download Resume</a>
+          <p class="note">Based in Kerala, happy to relocate to Chennai, Bangalore or Hyderabad.</p>
+        </div>
+      </div>
+    </section>
 
-		  <div class="container">
-			<br>
-			<br>
-			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-				</div>
-			</div>
-			<br>
-				<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-				</ul>
-			<br>
-		   </div>
-   </div>
- </section>
+  </main>
+</div>
 
+<script>
+(function(){
+  'use strict';
 
+  /* ---------- audio: everything synthesized, no files ---------- */
+  var ctx = null;
+  function audio(){
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+    }
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
 
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+  // intro tone on click — two hits, A2 then E3, built in code. No audio file.
+  function hit(c, t0, freq, decay, bright, level){
+    // fundamental, a sub an octave down, and a bright octave above
+    [[freq, 1.0, decay],
+     [freq * 0.5, 0.6, decay],
+     [freq * 2.0, bright, decay * 2.5]].forEach(function(v){
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(v[0], t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(v[1] * level, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 3 / v[2]);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + 3 / v[2] + 0.05);
+    });
 
+    // short noise transient, the thud at the front of each hit
+    var n = Math.floor(c.sampleRate * 0.05);
+    var buf = c.createBuffer(1, n, c.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i = 0; i < n; i++){
+      d[i] = (Math.random() * 2 - 1) * Math.exp(-(i / c.sampleRate) * 90);
+    }
+    var src = c.createBufferSource(), ng = c.createGain();
+    src.buffer = buf;
+    ng.gain.setValueAtTime(level * 0.25, t0);
+    src.connect(ng); ng.connect(c.destination);
+    src.start(t0);
+  }
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  <script src="js/main.js"></script>
-    
-  </body>
+  // quiet tick when the pointer moves onto a nav link or a Top Picks tile.
+  // Softer and shorter than the profile blip so it reads as texture, not an event.
+  var lastTick = 0;
+  function tick(){
+    var c = audio(); if(!c) return;
+    var now = c.currentTime;
+    if(now - lastTick < 0.07) return;   // sweeping across the nav shouldn't machine-gun
+    lastTick = now;
+    // soft pluck: G4 body with a quick octave on top that dies first
+    [[392, 0.085, 26], [784, 0.034, 60]].forEach(function(v){
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(v[0], now);
+      g.gain.setValueAtTime(v[1], now);
+      g.gain.exponentialRampToValueAtTime(0.0006, now + 3 / v[2]);
+      o.connect(g); g.connect(c.destination);
+      o.start(now); o.stop(now + 3 / v[2] + 0.02);
+    });
+  }
+
+  function introTone(){
+    var c = audio(); if(!c) return;
+    var t = c.currentTime;
+    hit(c, t,        110.00, 4.0, 0.70, 0.30);  // A2
+    hit(c, t + 0.15, 164.81, 3.0, 0.90, 0.34);  // E3
+  }
+
+  // tile hover blip — 520 Hz triangle, 0.15 s decay
+  function blip(){
+    var c = audio(); if(!c) return;
+    var t = c.currentTime;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(520, t);
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + 0.16);
+  }
+
+  /* ---------- Board 1 → Board 2: scatter ---------- */
+  var intro = document.getElementById('intro');
+  var nameEl = document.getElementById('introName');
+  var picker = document.getElementById('picker');
+  var app = document.getElementById('app');
+  var entered = false;
+
+  // split into letters once, so each can fly off on its own
+  (function split(){
+    var text = nameEl.textContent.trim();
+    nameEl.textContent = '';
+    for(var i=0;i<text.length;i++){
+      var s = document.createElement('span');
+      if(text[i] === ' '){ s.className = 'sp'; }
+      else { s.className = 'ch'; s.textContent = text[i]; }
+      nameEl.appendChild(s);
+    }
+  })();
+
+  function enter(){
+    if(entered) return;
+    entered = true;
+    introTone();
+
+    var chars = nameEl.querySelectorAll('.ch');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    Array.prototype.forEach.call(chars, function(ch){
+      var dx = (Math.random()*2-1) * 420;
+      var dy = (Math.random()*2-1) * 320 - 60;
+      var rot = (Math.random()*2-1) * 95;
+      var dur = reduce ? 240 : 640 + Math.random()*320;
+      ch.animate(
+        [{transform:'none',opacity:1,color:'#C9282D'},
+         {transform:'translate('+(dx*0.22)+'px,'+(dy*0.22)+'px) rotate('+(rot*0.25)+'deg) scale(.92)',opacity:.95,color:'#F5F5F3',offset:.35},
+         {transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(.55)',opacity:0,color:'#F5F5F3'}],
+        {duration:dur, easing:'cubic-bezier(.33,0,.2,1)', fill:'forwards',
+         delay: reduce ? 0 : Math.random()*140}
+      );
+    });
+
+    var hint = document.querySelector('.introHint');
+    if(hint) hint.style.opacity = 0;
+
+    setTimeout(function(){
+      intro.classList.remove('active');
+      picker.classList.add('active');
+    }, reduce ? 260 : 820);
+  }
+
+  intro.addEventListener('click', enter);
+  intro.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); enter(); }
+  });
+
+  /* ---------- Board 2 → the site ---------- */
+  var tiles = document.querySelectorAll('.tile');
+  Array.prototype.forEach.call(tiles, function(t){
+    t.addEventListener('mouseenter', blip);
+    t.addEventListener('focus', blip);
+    t.addEventListener('click', function(){
+      setProfile(t.getAttribute('data-profile'), t.getAttribute('data-label'));
+      picker.classList.remove('active');
+      app.classList.add('active');
+      show('home');
+      window.scrollTo(0,0);
+    });
+  });
+
+  /* ---------- profile ---------- */
+  // the three profiles differ only in the domain label, the resume file
+  // and the Projects banner image. Everything else is shared.
+  var PROJECT_BANNER = { ai: 'visuals/projects-ai.jpg', finance: 'visuals/projects-finance.jpg', general: 'visuals/projects-ai.jpg' };
+
+  var LABELS = { ai: 'AI &amp; LLMs', finance: 'Finance', general: 'General' };
+  var TILES  = { ai: 'visuals/ai-tile.png', finance: 'visuals/finance-tile.png', general: 'visuals/general-tile.png' };
+
+  function setProfile(key, label){
+    label = label || LABELS[key];
+    document.getElementById('domainText').innerHTML = label;
+    document.getElementById('domainTile').setAttribute('src', TILES[key]);
+    Array.prototype.forEach.call(document.querySelectorAll('.ddItem'), function(b){
+      b.setAttribute('aria-current', b.getAttribute('data-switch') === key ? 'true' : 'false');
+    });
+    document.getElementById('heroEyebrow').innerHTML = label;
+    document.body.setAttribute('data-profile', key);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-resume]'), function(a){
+      a.setAttribute('href', 'CV/resume-' + key + '.pdf');
+    });
+
+    var banner = document.querySelector('.pick[data-page="projects"] img');
+    if(banner) banner.setAttribute('src', PROJECT_BANNER[key]);
+  }
+
+  /* ---------- nav ---------- */
+  function show(page){
+    Array.prototype.forEach.call(document.querySelectorAll('.page'), function(p){
+      p.classList.toggle('current', p.getAttribute('data-page') === page);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.navLinks a'), function(a){
+      a.classList.toggle('current', a.getAttribute('data-page') === page);
+    });
+  }
+
+  /* ---------- profile switcher in the nav ---------- */
+  var switcher = document.getElementById('switcher');
+  var ddBtn = document.getElementById('domainLabel');
+
+  function closeMenu(){
+    switcher.classList.remove('open');
+    ddBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  ddBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = switcher.classList.toggle('open');
+    ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.ddItem'), function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      // switch profile without leaving the page you are on
+      setProfile(b.getAttribute('data-switch'));
+      closeMenu();
+    });
+  });
+
+  document.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.navLinks a, a.pick, .ddItem'), function(el){
+    el.addEventListener('mouseenter', tick);
+  });
+
+  function toPicker(){
+    app.classList.remove('active');
+    picker.classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.nav a, a.pick'), function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      // Home and the name badge go back to "Who's watching?", so any
+      // profile can be reached from anywhere on the site.
+      if(el.hasAttribute('data-picker')){ toPicker(); return; }
+      show(el.getAttribute('data-page'));
+      window.scrollTo(0,0);
+    });
+  });
+})();
+</script>
+</body>
 </html>
- 

@@ -214,6 +214,9 @@ body{
   transition:box-shadow .2s,transform .2s;
 }
 .skillCard:hover{box-shadow:0 0 34px rgba(201,40,45,.38);transform:translateY(-3px)}
+.skillCard.focus{box-shadow:0 0 30px rgba(201,40,45,.3)}
+.skillCard.focus h3:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--crimson);margin-left:9px;vertical-align:middle;box-shadow:0 0 10px rgba(201,40,45,.9)}
 .skillCard h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;margin-bottom:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
@@ -319,12 +322,15 @@ body{
   .navInner{padding:14px 20px;gap:14px;flex-wrap:wrap}
   .badge{font-size:15px;padding:3px 8px;flex:0 0 auto}
   .navInner{position:relative;flex-wrap:wrap;row-gap:10px}
-  .homeBtn{display:inline-flex;align-items:center;order:2;margin-left:auto;flex:0 0 auto;
-    color:var(--text);text-decoration:none;font-size:14px;font-weight:500;padding:8px 9px;
+  .homeBtn{display:inline-flex;align-items:center;order:2;flex:0 0 auto;
+    color:var(--text);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 10px;
     border:1px solid transparent;border-radius:8px}
   .homeBtn:hover{color:var(--crimson)}
-  .burger{display:flex;order:3;flex:0 0 auto;margin-left:4px}
-  .switcher{order:4;margin-left:8px;flex:0 0 auto}
+  .burger{display:flex;order:3;flex:0 0 auto;margin-left:auto}
+  /* the domain switcher moves inside the menu on phones */
+  .navLinks .switcher{order:0;width:100%;margin:0 0 6px}
+  .navLinks .switcher .domainLabel{width:100%;justify-content:flex-start;padding:11px 12px;font-size:12.5px}
+  .navLinks .switcher .ddMenu{position:static;box-shadow:none;margin-top:6px;background:#111115}
   /* Home lives on the bar now, so it comes out of the menu */
   .navLinks a[data-page="home"]{display:none}
   .navLinks{
@@ -396,6 +402,7 @@ body{
   .hero{min-height:380px}
   /* give the full name room: the switcher shows just its tile */
   #domainText{display:none}
+  .navLinks .switcher #domainText{display:inline}
   .domainLabel{padding:6px 8px;gap:6px}
   .badge{font-size:13px;letter-spacing:.04em}
   .homeBtn{font-size:13.5px;padding:8px 7px}
@@ -486,7 +493,7 @@ body{
         <div class="heroText">
           <span class="eyebrow" id="heroEyebrow">AI &amp; LLMs</span>
           <h2>Data<br>Scientist</h2>
-          <p>Economics post-graduate, now a data science consultant, with a year of retail data work and five projects behind it. Open to roles in Bangalore, Hyderabad and Chennai.</p>
+          <p id="heroIntro">Economics post-graduate, now a data science consultant, with a year of retail data work and five projects behind it. Open to roles in Bangalore, Hyderabad and Chennai.</p>
           <div class="heroBtns">
             <a class="pill btnWhite" href="CV/resume-ai.pdf" data-resume target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A0A0B" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Resume</a>
@@ -511,7 +518,7 @@ body{
         <div class="rule"></div>
       </div>
       <div class="tl">
-        <div class="tlItem a"><div class="jobCard"><h3>Data Science Consultant<span class="present">PRESENT</span></h3><div class="org">AyurNiketan Hospital, Punalur, Kerala · Contract</div><div class="caps">Patient Segmentation | Demand Analysis | WhatsApp Bot</div><p>Building a patient segmentation model from hospital management system data to identify lapsed patients and drive targeted WhatsApp re-engagement. Building a medicine demand and inventory analysis from pharmacy sales data to support stock planning. Developing a consent-based WhatsApp bot for follow-ups and feedback, compliant with India&rsquo;s DPDP Act.</p></div><div class="tlNode"><i></i></div><div class="tlDate">Sep 2026 – Present</div></div>
+        <div class="tlItem a"><div class="jobCard"><h3>Data Science Consultant<span class="present">PRESENT</span></h3><div class="org">AyurNiketan Hospital, Punalur, Kerala · Contract</div><div class="caps">Patient Segmentation | Demand Analysis | WhatsApp Bot</div><p>Using the hospital&rsquo;s own records to answer three questions: which patients have stopped coming and how to bring them back, how much of each medicine to keep in stock, and how to collect follow-ups and feedback on WhatsApp without pestering anyone.</p></div><div class="tlNode"><i></i></div><div class="tlDate">Sep 2026 – Present</div></div>
         <div class="tlItem b"><div class="tlDate">May 2025 – Jun 2026</div><div class="tlNode"><i></i></div><div class="jobCard"><h3>Data Operations Analyst</h3><div class="org">NielsenIQ, Chennai</div><div class="caps">Data Validation | OCR Pipeline QA | FMCG Retail</div><p>Coded and validated pricing, promotion and product classification data for around 850 products a day from Italian supermarket flyers. Quality gate for a Python product-classification pipeline (EasyOCR, PyTorch, Transformers), leading final accuracy validation before rollout. Recognised with the Best Quality Award within the first six months for consistently high data accuracy across validation cycles.</p></div></div>
                 <div class="tlItem a"><div class="jobCard"><h3>Research Analyst Intern</h3><div class="org">Trumsy, Delhi</div><div class="caps">Research | Trend Analysis | Reporting</div><p>Conducted structured research and trend analysis on screen-time behaviour in tweens; documented patterns and supported report creation for internal teams.</p></div><div class="tlNode"><i></i></div><div class="tlDate">May – Jul 2023</div></div>
         <div class="tlItem b"><div class="tlDate">Feb – Apr 2023</div><div class="tlNode"><i></i></div><div class="jobCard"><h3>Business Analyst Intern</h3><div class="org">Finlatics, Mumbai</div><div class="caps">Analytics | Power BI | Consumer Goods</div><p>Analytics across consumer goods, banking and e-commerce projects, with interactive Power BI dashboards.</p></div></div>
@@ -525,12 +532,12 @@ body{
         <div class="rule"></div>
       </div>
       <div class="skillGrid">
-        <div class="skillCard"><h3>Programming &amp; Querying</h3><div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">SQL</span><span class="chip">CTEs</span><span class="chip">Window Functions</span><span class="chip">Joins</span><span class="chip">R</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span></div></div>
-        <div class="skillCard"><h3>Machine Learning</h3><div class="chips"><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">Decision Trees</span><span class="chip">Random Forest</span><span class="chip">Neural Networks</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Clustering</span><span class="chip">Time-Series Forecasting</span><span class="chip">Feature Engineering</span><span class="chip">Predictive Modelling</span><span class="chip">Model Evaluation</span></div></div>
-        <div class="skillCard"><h3>GenAI &amp; NLP</h3><div class="chips"><span class="chip">Groq API</span><span class="chip">LLaMA 3.3 70B</span><span class="chip">LangChain</span><span class="chip">Prompt Engineering</span><span class="chip">Agentic AI Workflows</span><span class="chip">Tool Calling</span><span class="chip">Embeddings</span><span class="chip">RAG</span><span class="chip">HuggingFace Transformers</span><span class="chip">Text Classification</span><span class="chip">LLM Evaluation</span><span class="chip">Explainable AI (SHAP)</span></div></div>
-        <div class="skillCard"><h3>Statistics &amp; Econometrics</h3><div class="chips"><span class="chip">Hypothesis Testing</span><span class="chip">Regression Analysis</span><span class="chip">Statistical Modelling</span><span class="chip">Probability</span><span class="chip">A/B Testing</span><span class="chip">Econometrics</span></div></div>
-        <div class="skillCard"><h3>Visualisation &amp; BI</h3><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">MS Excel (Advanced)</span></div></div>
-        <div class="skillCard"><h3>Tools &amp; Deployment</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Git &amp; GitHub</span><span class="chip">Jupyter Notebook</span><span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Documentation</span></div></div>
+        <div class="skillCard" data-skill="programming"><h3>Programming &amp; Querying</h3><div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">SQL</span><span class="chip">CTEs</span><span class="chip">Window Functions</span><span class="chip">Joins</span><span class="chip">R</span><span class="chip">tidyverse</span><span class="chip">ggplot2</span></div></div>
+        <div class="skillCard" data-skill="ml"><h3>Machine Learning</h3><div class="chips"><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">Decision Trees</span><span class="chip">Random Forest</span><span class="chip">Neural Networks</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Clustering</span><span class="chip">Time-Series Forecasting</span><span class="chip">Feature Engineering</span><span class="chip">Predictive Modelling</span><span class="chip">Model Evaluation</span></div></div>
+        <div class="skillCard" data-skill="genai"><h3>GenAI &amp; NLP</h3><div class="chips"><span class="chip">Groq API</span><span class="chip">LLaMA 3.3 70B</span><span class="chip">LangChain</span><span class="chip">Prompt Engineering</span><span class="chip">Agentic AI Workflows</span><span class="chip">Tool Calling</span><span class="chip">Embeddings</span><span class="chip">RAG</span><span class="chip">HuggingFace Transformers</span><span class="chip">Text Classification</span><span class="chip">LLM Evaluation</span><span class="chip">Explainable AI (SHAP)</span></div></div>
+        <div class="skillCard" data-skill="stats"><h3>Statistics &amp; Econometrics</h3><div class="chips"><span class="chip">Hypothesis Testing</span><span class="chip">Regression Analysis</span><span class="chip">Statistical Modelling</span><span class="chip">Probability</span><span class="chip">A/B Testing</span><span class="chip">Econometrics</span></div></div>
+        <div class="skillCard" data-skill="viz"><h3>Visualisation &amp; BI</h3><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">MS Excel (Advanced)</span></div></div>
+        <div class="skillCard" data-skill="tools"><h3>Tools &amp; Deployment</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Git &amp; GitHub</span><span class="chip">Jupyter Notebook</span><span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Documentation</span></div></div>
       </div>
     </section>
 
@@ -540,11 +547,11 @@ body{
         <div class="rule"></div>
       </div>
       <div class="projGrid">
-        <div class="proj"><img src="visuals/willy.jpg" alt=""><div class="body"><h3>Willy — Ingredient-Aware Shopping Assistant</h3><div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">LangChain</span><span class="chip">Groq</span><span class="chip">LLM evaluation</span></div><div class="links"><a href="https://github.com/AnugrahaJ/llm-shopping-advisor" target="_blank" rel="noopener">GitHub</a><a href="https://willy-shopping-advisor.streamlit.app/" target="_blank" rel="noopener">Live app</a></div></div></div>
-        <div class="proj"><img src="visuals/attrition.png" alt=""><div class="body"><h3>Employee Attrition Prediction</h3><div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Classification</span><span class="chip">Power BI</span><span class="chip">LLM layer</span></div><div class="links"><a href="https://github.com/AnugrahaJ/Employee-Attrition-Prediction-Model" target="_blank" rel="noopener">GitHub</a></div></div></div>
-        <div class="proj"><img src="visuals/credit-shap.jpg" alt=""><div class="body"><h3>Credit Default Radar</h3><div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">LightGBM</span><span class="chip">SHAP</span><span class="chip">FastAPI</span></div><div class="links"><a href="https://github.com/AnugrahaJ/Credit-Default-Radar" target="_blank" rel="noopener">GitHub</a></div></div></div>
-        <div class="proj"><img src="visuals/classifier-card.jpg" alt=""><div class="body"><h3>Product Category Classifier</h3><div class="chips"><span class="chip">Python</span><span class="chip">EasyOCR</span><span class="chip">TF-IDF</span><span class="chip">Logistic Regression</span><span class="chip">DistilBERT</span></div><div class="links"><a href="https://github.com/AnugrahaJ/product-category-classifier" target="_blank" rel="noopener">GitHub</a></div></div></div>
-        <div class="proj"><img src="visuals/favorita.jpg" alt=""><div class="body"><h3>Favorita Sales Intelligence</h3><div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Linear Regression</span><span class="chip">Groq API</span><span class="chip">LLaMA 3.3</span></div><div class="links"><a href="https://github.com/AnugrahaJ/favorita-sales-intelligence-tool" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj" data-proj="willy"><img src="visuals/willy.jpg" alt=""><div class="body"><h3>Willy — Ingredient-Aware Shopping Assistant</h3><div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">LangChain</span><span class="chip">Groq</span><span class="chip">LLM evaluation</span></div><div class="links"><a href="https://github.com/AnugrahaJ/llm-shopping-advisor" target="_blank" rel="noopener">GitHub</a><a href="https://willy-shopping-advisor.streamlit.app/" target="_blank" rel="noopener">Live app</a></div></div></div>
+        <div class="proj" data-proj="attrition"><img src="visuals/attrition.png" alt=""><div class="body"><h3>Employee Attrition Prediction</h3><div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Classification</span><span class="chip">Power BI</span><span class="chip">LLM layer</span></div><div class="links"><a href="https://github.com/AnugrahaJ/Employee-Attrition-Prediction-Model" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj" data-proj="credit"><img src="visuals/credit-shap.jpg" alt=""><div class="body"><h3>Credit Default Radar</h3><div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">LightGBM</span><span class="chip">SHAP</span><span class="chip">FastAPI</span></div><div class="links"><a href="https://github.com/AnugrahaJ/Credit-Default-Radar" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj" data-proj="classifier"><img src="visuals/classifier-card.jpg" alt=""><div class="body"><h3>Product Category Classifier</h3><div class="chips"><span class="chip">Python</span><span class="chip">EasyOCR</span><span class="chip">TF-IDF</span><span class="chip">Logistic Regression</span><span class="chip">DistilBERT</span></div><div class="links"><a href="https://github.com/AnugrahaJ/product-category-classifier" target="_blank" rel="noopener">GitHub</a></div></div></div>
+        <div class="proj" data-proj="favorita"><img src="visuals/favorita.jpg" alt=""><div class="body"><h3>Favorita Sales Intelligence</h3><div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Linear Regression</span><span class="chip">Groq API</span><span class="chip">LLaMA 3.3</span></div><div class="links"><a href="https://github.com/AnugrahaJ/favorita-sales-intelligence-tool" target="_blank" rel="noopener">GitHub</a></div></div></div>
         <div class="projMore"><svg style="width:34px;height:34px;fill:#9A9A97" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><p>Everything else I have built: smaller experiments, learning projects and work in progress</p><a class="pill btnGrey" href="https://github.com/AnugrahaJ" target="_blank" rel="noopener">Visit profile</a></div>
       </div>
       <h2 class="rowTitle">Just for fun</h2>
@@ -767,6 +774,7 @@ body{
     setTimeout(function(){
       intro.classList.remove('active');
       picker.classList.add('active');
+      history.replaceState({v:'picker'}, '');
     }, reduce ? 260 : 820);
   }
 
@@ -782,10 +790,8 @@ body{
     t.addEventListener('focus', blip);
     t.addEventListener('click', function(){
       setProfile(t.getAttribute('data-profile'), t.getAttribute('data-label'));
-      picker.classList.remove('active');
-      app.classList.add('active');
-      show('home');
-      window.scrollTo(0,0);
+      openApp('home');
+      history.pushState({v:'page', page:'home'}, '');
     });
   });
 
@@ -793,6 +799,26 @@ body{
   // the three profiles differ only in the domain label, the resume file
   // and the Projects banner image. Everything else is shared.
   var PROJECT_BANNER = { ai: 'visuals/projects-ai.jpg', finance: 'visuals/projects-finance.jpg', general: 'visuals/projects-ai.jpg' };
+
+  // what actually changes between the three profiles
+  var PROFILE = {
+    ai: {
+      intro: 'Economics post-graduate, now a data science consultant, working with LLM tools like LangChain and the Groq API alongside the usual Python stack. Open to roles in Bangalore, Hyderabad and Chennai.',
+      first: 'willy',
+      skills: ['genai','programming']
+    },
+    finance: {
+      intro: 'Economics post-graduate, now a data science consultant, working on credit risk, forecasting and the statistics behind them. Open to roles in Bangalore, Hyderabad and Chennai.',
+      first: 'credit',
+      skills: ['ml','stats']
+    },
+    general: {
+      intro: 'Economics post-graduate, now a data science consultant, with a year of retail data work and five projects behind it. Open to roles in Bangalore, Hyderabad and Chennai.',
+      first: null,
+      skills: []
+    }
+  };
+  var PROJ_ORDER = ['willy','attrition','credit','classifier','favorita'];
 
   var LABELS = { ai: 'AI &amp; LLMs', finance: 'Finance', general: 'General' };
   var TILES  = { ai: 'visuals/ai-tile.png', finance: 'visuals/finance-tile.png', general: 'visuals/general-tile.png' };
@@ -813,6 +839,27 @@ body{
 
     var banner = document.querySelector('.pick[data-page="projects"] img');
     if(banner) banner.setAttribute('src', PROJECT_BANNER[key]);
+
+    var p = PROFILE[key] || PROFILE.general;
+
+    var intro = document.getElementById('heroIntro');
+    if(intro) intro.textContent = p.intro;
+
+    // the matching project leads; the rest keep their usual order
+    var grid = document.querySelector('.projGrid');
+    if(grid){
+      var order = p.first
+        ? [p.first].concat(PROJ_ORDER.filter(function(k){ return k !== p.first; }))
+        : PROJ_ORDER;
+      order.forEach(function(k){
+        var card = grid.querySelector('[data-proj="' + k + '"]');
+        if(card) grid.insertBefore(card, grid.querySelector('.projMore'));
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.skillCard'), function(c){
+      c.classList.toggle('focus', p.skills.indexOf(c.getAttribute('data-skill')) !== -1);
+    });
   }
 
   /* ---------- nav ---------- */
@@ -826,6 +873,21 @@ body{
   }
 
   /* ---------- phone menu ---------- */
+  // On a phone the bar carries only the name, Home and Menu, so the domain
+  // switcher lives inside the menu instead. Moved in the DOM, not duplicated.
+  function placeSwitcher(){
+    var sw = document.getElementById('switcher');
+    var links = document.getElementById('navLinks');
+    var bar = document.querySelector('.navInner');
+    if(!sw || !links || !bar) return;
+    var phone = window.matchMedia('(max-width: 900px)').matches;
+    if(phone && sw.parentNode !== links){ links.insertBefore(sw, links.firstChild); }
+    if(!phone && sw.parentNode !== bar){ bar.appendChild(sw); }
+  }
+  placeSwitcher();
+  window.addEventListener('resize', placeSwitcher);
+
+
   var navEl = document.querySelector('.nav');
   var burger = document.getElementById('burger');
 
@@ -844,6 +906,7 @@ body{
   Array.prototype.forEach.call(document.querySelectorAll('.navLinks a'), function(a){
     a.addEventListener('click', closeNav);
   });
+  document.getElementById('switcher').addEventListener('click', function(e){ e.stopPropagation(); });
   document.addEventListener('click', closeNav);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
 
@@ -884,15 +947,37 @@ body{
     window.scrollTo(0,0);
   }
 
+  function openApp(page){
+    picker.classList.remove('active');
+    app.classList.add('active');
+    show(page);
+    window.scrollTo(0,0);
+  }
+
+  // The phone's Back button fires popstate. Without this the browser thinks
+  // the visitor never left the first page, so Back leaves the site entirely.
+  window.addEventListener('popstate', function(e){
+    closeNav();
+    var st = e.state;
+    if(st && st.v === 'page'){ openApp(st.page); }
+    else { toPicker(); }
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll('.nav a, a.pick'), function(el){
     el.addEventListener('click', function(e){
       e.preventDefault();
       e.stopPropagation();
       // Home and the name badge go back to "Who's watching?", so any
       // profile can be reached from anywhere on the site.
-      if(el.hasAttribute('data-picker')){ toPicker(); return; }
-      show(el.getAttribute('data-page'));
+      if(el.hasAttribute('data-picker')){
+        toPicker();
+        history.pushState({v:'picker'}, '');
+        return;
+      }
+      var page = el.getAttribute('data-page');
+      show(page);
       window.scrollTo(0,0);
+      history.pushState({v:'page', page:page}, '');
     });
   });
 })();

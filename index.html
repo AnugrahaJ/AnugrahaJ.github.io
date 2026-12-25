@@ -23,7 +23,7 @@
   --page:1280px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;max-width:100%;overflow-x:hidden}
 a{color:inherit}
 body{
   background:var(--bg);
@@ -104,6 +104,12 @@ body{
   padding:4px 11px 2px;border-radius:4px;text-decoration:none;
 }
 .navLinks{display:flex;gap:26px;margin-left:8px}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:36px;
+  background:var(--card);border:1px solid var(--border-2);border-radius:8px;cursor:pointer;padding:0 9px}
+.burger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .navLinks a{
   color:var(--text);font-size:14.5px;font-weight:500;text-decoration:none;
   padding:6px 12px;border:1px solid transparent;border-radius:4px;
@@ -180,7 +186,7 @@ body{
 .tl{position:relative;padding:6px 0 10px}
 .tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
   background:linear-gradient(180deg,transparent 0,var(--crimson) 6%,var(--crimson) 94%,transparent 100%)}
-.tlItem{display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;margin-bottom:26px}
+.tlItem{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);align-items:center;margin-bottom:26px}
 .tlNode{display:flex;justify-content:center}
 .tlNode i{width:14px;height:14px;border-radius:50%;background:var(--crimson);
   box-shadow:0 0 14px rgba(201,40,45,.85);position:relative;z-index:2}
@@ -301,6 +307,94 @@ body{
   padding:60px;text-align:center;color:var(--text-2);
 }
 .stub h2{font-family:'Poppins',sans-serif;font-weight:700;font-size:40px;color:var(--text);margin-bottom:10px}
+/* ===================== phones and small tablets ===================== */
+@media (max-width: 900px){
+  .wrap{padding:0 20px}
+
+  /* nav: let it wrap instead of squeezing off the edge */
+  .navInner{padding:14px 20px;gap:14px;flex-wrap:wrap}
+  .badge{font-size:15px;padding:3px 8px;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+  .navInner{position:relative;flex-wrap:nowrap}
+  .burger{display:flex;order:2;margin-left:auto;flex:0 0 42px}
+  .switcher{order:3;margin-left:10px;flex:0 0 auto}
+  .navLinks{
+    display:none;position:absolute;top:calc(100% + 8px);left:20px;right:20px;z-index:40;
+    flex-direction:column;gap:2px;margin:0;padding:8px;
+    background:var(--card-2);border:1px solid var(--border-2);border-radius:12px;
+    box-shadow:0 18px 40px rgba(0,0,0,.65);
+  }
+  .nav.open .navLinks{display:flex}
+  .navLinks a{font-size:16px;padding:12px 14px;border-radius:8px;width:100%}
+  .navLinks a.current{border-color:transparent;background:#26262C;color:var(--crimson)}
+  .switcher{margin-left:auto}
+  .domainLabel{font-size:11px;padding:6px 9px}
+
+  /* hero */
+  .hero{height:520px}
+  .heroText{top:96px;left:0;right:0;width:auto;padding:0 20px;gap:16px}
+  .heroText h2{font-size:clamp(40px,11vw,64px)}
+  .heroText p{font-size:15.5px}
+  .heroBtns{flex-wrap:wrap}
+
+  /* every three-column grid becomes one column */
+  .picks,.skillGrid,.projGrid,.certGrid{grid-template-columns:1fr;gap:14px}
+  .rowTitle{font-size:23px}
+  .page h1.sec{font-size:30px}
+  .rule{width:200px}
+
+  /* experience timeline: rail on the left, cards stacked */
+  .tl:before{left:7px}
+  .tlItem{display:flex;flex-direction:column;align-items:stretch;gap:10px;
+    padding-left:30px;position:relative;margin-bottom:20px}
+  .tlItem .tlNode{display:none}
+  .tlItem:before{content:"";position:absolute;left:1px;top:9px;width:13px;height:13px;
+    border-radius:50%;background:var(--crimson);box-shadow:0 0 12px rgba(201,40,45,.8)}
+  .tlItem .tlDate{order:-1;text-align:left;padding:0}
+  .jobCard{padding:18px 18px}
+  .jobCard h3{font-size:18px}
+  .jobCard p{font-size:14.5px}
+
+  /* education ladder: same indent for every rung */
+  .step:nth-child(1),.step:nth-child(2),.step:nth-child(3){padding-left:30px}
+  .step:nth-child(1):after,.step:nth-child(2):after,.step:nth-child(3):after{width:20px}
+  .step .card{padding:18px 18px}
+  .step h3{font-size:19px}
+
+  /* game coder bar stacks */
+  .fun{flex-direction:column;align-items:flex-start;gap:16px;padding:18px}
+  .fun .thumb{width:100%;height:170px;flex:none}
+  .fun .ends{margin-left:0;flex-direction:row;width:100%}
+  .fun .ends a{flex:1}
+
+  /* contact */
+  .contactGrid{grid-template-columns:1fr;gap:16px}
+  .contactBtns{flex-wrap:wrap;justify-content:center}
+  .profCard{padding:22px}
+  .profPhoto{float:none;display:block;margin:0 0 16px;shape-outside:none}
+  .profBio{font-size:15.5px}
+  .crow{font-size:16px;padding:18px 20px}
+  .note{font-size:15px}
+
+  /* picker tiles */
+  .pickerTitle{font-size:30px;margin-bottom:30px}
+  .tiles{gap:20px}
+  .tile img{width:132px;height:132px}
+  .tile span{font-size:13.5px}
+}
+
+@media (max-width: 520px){
+  /* give the full name room: the switcher shows just its tile */
+  #domainText{display:none}
+  .domainLabel{padding:6px 8px;gap:6px}
+  .badge{font-size:14px;letter-spacing:.05em}
+
+  .hero{height:460px}
+  .tiles{gap:14px}
+  .tile img{width:98px;height:98px}
+  .tile span{font-size:12px}
+  .page h1.sec{font-size:26px}
+  .chip{font-size:12px;padding:4px 10px}
+}
 </style>
 </head>
 <body>
@@ -337,7 +431,10 @@ body{
   <header class="nav">
     <nav class="navInner">
       <a class="badge" href="#" data-picker="1">Anugraha Jayakumar</a>
-      <div class="navLinks">
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="navLinks" id="navLinks">
         <a href="#" data-page="home">Home</a>
         <a href="#" data-page="experience">Experience</a>
         <a href="#" data-page="skills">Skills</a>
@@ -712,6 +809,28 @@ body{
     });
   }
 
+  /* ---------- phone menu ---------- */
+  var navEl = document.querySelector('.nav');
+  var burger = document.getElementById('burger');
+
+  function closeNav(){
+    navEl.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+
+  burger.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navEl.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // picking a page closes the menu again
+  Array.prototype.forEach.call(document.querySelectorAll('.navLinks a'), function(a){
+    a.addEventListener('click', closeNav);
+  });
+  document.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
+
   /* ---------- profile switcher in the nav ---------- */
   var switcher = document.getElementById('switcher');
   var ddBtn = document.getElementById('domainLabel');
@@ -752,6 +871,7 @@ body{
   Array.prototype.forEach.call(document.querySelectorAll('.nav a, a.pick'), function(el){
     el.addEventListener('click', function(e){
       e.preventDefault();
+      e.stopPropagation();
       // Home and the name badge go back to "Who's watching?", so any
       // profile can be reached from anywhere on the site.
       if(el.hasAttribute('data-picker')){ toPicker(); return; }
